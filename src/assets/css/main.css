@@ -1,0 +1,447 @@
+:root {
+  --ka-orange: #d96b16;
+  --ka-orange-dark: #b5540b;
+  --ka-orange-tint: #fff3ea;
+  --ka-charcoal: #24272b;
+  --ka-charcoal-soft: #363b42;
+  --ka-slate: #646a73;
+  --ka-surface: #f5f6f8;
+  --ka-border: #e5e8ec;
+}
+
+/* =========================================
+   Scroll Reveal & Smooth Transitions
+   ========================================= */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delay bertingkat untuk grid kartu (stagger) */
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+.reveal-delay-4 {
+  transition-delay: 0.4s;
+}
+
+/* Animasi masuk Hero saat halaman pertama kali dibuka */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-animate-delay {
+  animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+/* Transisi halus untuk feature box & link */
+.ka-feature-box {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.ka-feature-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(36, 39, 43, 0.07);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--ka-charcoal);
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar-ka {
+  background-color: #ffffff;
+  border-bottom: 3px solid var(--ka-orange);
+  box-shadow: 0 4px 20px rgba(36, 39, 43, 0.06);
+  padding: 0.45rem 0;
+  min-height: 68px;
+}
+
+.navbar-ka .navbar-brand {
+  position: relative;
+  z-index: 1050;
+  background-color: #ffffff;
+  border: 2px solid var(--ka-orange);
+  border-radius: 14px;
+  padding: 7px 14px;
+  margin-bottom: -34px;
+  transform: translateY(14px);
+  box-shadow: 0 12px 24px rgba(36, 39, 43, 0.16);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.navbar-ka .navbar-brand:hover {
+  transform: translateY(16px) scale(1.02);
+  box-shadow: 0 16px 30px rgba(217, 107, 22, 0.22);
+}
+
+.navbar-ka .brand-logo-img {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.navbar-ka .nav-link {
+  color: var(--ka-charcoal);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.5rem 0.9rem !important;
+  transition: color 0.2s ease;
+}
+
+.navbar-ka .nav-link:hover,
+.navbar-ka .nav-link:focus {
+  color: var(--ka-orange);
+}
+
+.btn-ka-primary {
+  background-color: var(--ka-orange);
+  color: #ffffff;
+  border: 2px solid var(--ka-orange);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.6rem 1.35rem;
+  transition: all 0.2s ease;
+}
+
+.btn-ka-primary:hover {
+  background-color: var(--ka-orange-dark);
+  border-color: var(--ka-orange-dark);
+  color: #ffffff;
+}
+
+.btn-ka-outline-light {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.6rem 1.35rem;
+  transition: all 0.2s ease;
+}
+
+.btn-ka-outline-light:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--ka-charcoal);
+}
+
+/* Hero Section */
+.hero-ka {
+  background: linear-gradient(
+    160deg,
+    var(--ka-charcoal) 0%,
+    var(--ka-charcoal-soft) 100%
+  );
+  color: #ffffff;
+  padding-top: 7.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.hero-kicker {
+  color: var(--ka-orange);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+
+.hero-heading {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.hero-desc {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.05rem;
+  max-width: 620px;
+  margin-bottom: 1.75rem;
+}
+
+/* Gambar banner di bawah tombol via CSS */
+.image-header {
+  width: 100%;
+  height: 350px;
+  margin-top: 2.5rem;
+  border-radius: 14px;
+  background-image: url("../img/header.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  border: 2px solid rgba(217, 107, 22, 0.4);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+}
+
+/* Sections */
+.ka-section {
+  padding: 5rem 0;
+}
+
+.ka-section-alt {
+  background-color: var(--ka-surface);
+}
+
+.ka-label {
+  color: var(--ka-orange);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.ka-label::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background-color: var(--ka-orange);
+  transform: rotate(45deg);
+}
+
+.ka-title {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 800;
+  color: var(--ka-charcoal);
+  margin-bottom: 1rem;
+}
+
+.ka-photo-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  height: 290px;
+  border: 1px solid var(--ka-border);
+}
+
+.ka-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ka-card {
+  background-color: #ffffff;
+  border: 1px solid var(--ka-border);
+  border-radius: 14px;
+  overflow: hidden;
+  height: 100%;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ka-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ka-orange);
+  box-shadow: 0 12px 26px rgba(36, 39, 43, 0.08);
+}
+
+.ka-card img {
+  width: 100%;
+  height: 195px;
+  object-fit: cover;
+}
+
+.ka-feature-box {
+  background-color: var(--ka-surface);
+  border: 1px solid var(--ka-border);
+  border-left: 4px solid var(--ka-orange);
+  border-radius: 12px;
+  padding: 1.15rem;
+  height: 100%;
+}
+
+.ka-feature-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 10px;
+  background-color: var(--ka-orange-tint);
+  color: var(--ka-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.ka-cta {
+  background-color: var(--ka-charcoal);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 3rem 2.25rem;
+  border-bottom: 4px solid var(--ka-orange);
+}
+
+.accordion-item {
+  border: 1px solid var(--ka-border) !important;
+  border-radius: 12px !important;
+  margin-bottom: 0.8rem;
+  overflow: hidden;
+}
+
+.accordion-button {
+  font-weight: 700;
+  color: var(--ka-charcoal);
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--ka-orange-tint);
+  color: var(--ka-orange-dark);
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+}
+
+.ka-gallery-img {
+  border-radius: 12px;
+  overflow: hidden;
+  height: 215px;
+  border: 1px solid var(--ka-border);
+}
+
+.ka-gallery-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.ka-gallery-img:hover img {
+  transform: scale(1.05);
+}
+
+/* Footer */
+.footer-ka {
+  background-color: var(--ka-charcoal);
+  color: rgba(255, 255, 255, 0.8);
+  padding-top: 3.75rem;
+  padding-bottom: 2rem;
+  border-top: 4px solid var(--ka-orange);
+}
+
+.footer-ka .footer-heading {
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.footer-ka a.footer-link {
+  display: block;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 0.92rem;
+  margin-bottom: 0.45rem;
+}
+
+.footer-ka a.footer-link:hover {
+  color: var(--ka-orange);
+}
+
+.footer-logo-box {
+  background-color: #ffffff;
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.footer-logo-box img {
+  height: 100px;
+  width: auto;
+  display: block;
+}
+
+/* Anchor Scroll Offsets */
+#about,
+#why-us,
+#faq,
+#gallery {
+  padding-top: 2.5rem;
+  padding-bottom: 3.5rem;
+  scroll-margin-top: 95px;
+}
+
+#products {
+  padding-top: 2rem;
+  padding-bottom: 3.5rem;
+  scroll-margin-top: 95px;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-ka .navbar-brand {
+    margin-bottom: -18px;
+    transform: translateY(8px);
+    padding: 5px 10px;
+  }
+
+  .navbar-ka .brand-logo-img {
+    height: 58px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-ka {
+    padding-top: 6.75rem;
+    padding-bottom: 3rem;
+  }
+
+  .image-header {
+    height: 220px;
+  }
+
+  .ka-cta {
+    padding: 2rem 1.35rem;
+  }
+}
